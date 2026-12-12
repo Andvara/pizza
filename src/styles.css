@@ -42,7 +42,7 @@ button:disabled { cursor: default; }
   gap: 16px;
 }
 
-.brand, .maker, .site-footer a { text-decoration: none; }
+.brand, .maker { text-decoration: none; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: bold 22px var(--display); }
 .brand-mark {
   display: grid;

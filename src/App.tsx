@@ -94,7 +94,7 @@ export function App() {
         )}
       </main>
       <footer className="frame site-footer">
-        <a href="https://make-la.de/">MAKE:LA</a>
+        Pizzaplan, Einkaufsliste und Teigeinstellungen werden in diesem Browser gespeichert.
       </footer>
     </>
   );

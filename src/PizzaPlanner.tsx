@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { distributeEvenly, formatAmount, initialCounts, initialEnabled, initialMaximum, recipes, type Ingredient } from "./recipes";
 import { readLocal, saveLocal } from "./storage";
 
@@ -41,10 +41,15 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
   const [checked, setChecked] = useState(() => readLocal<Record<string, boolean>>(checksKey, {}));
   const [exporting, setExporting] = useState(false);
   const [exportMessage, setExportMessage] = useState("");
+  const [storageAvailable, setStorageAvailable] = useState(true);
   const { maximum, counts, enabled } = plan;
   const totalPizzas = getTotal(counts);
   const remaining = maximum - totalPizzas;
   const shoppingList = useMemo(() => getShoppingList(counts), [counts]);
+
+  useEffect(() => {
+    setStorageAvailable(saveLocal(planKey, plan));
+  }, [plan]);
 
   function setMaximum(value: string) {
     const next = Math.max(0, Math.min(999, Number.parseInt(value, 10) || 0));
@@ -72,14 +77,12 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
     saveLocal(checksKey, next);
   }
 
-  async function savePlan() {
+  async function downloadPlan() {
     setExporting(true);
     setExportMessage("");
-    const saved = saveLocal(planKey, plan);
     try {
       const { exportPlan } = await import("./export-plan");
       await exportPlan({ maximum, counts, totalPizzas, shoppingList });
-      if (!saved) setExportMessage("Der Browser konnte den Plan lokal nicht speichern.");
     } catch {
       setExportMessage("Das PDF konnte nicht erstellt werden. Bitte erneut versuchen.");
     } finally {
@@ -125,14 +128,15 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
         <button className="secondary-button transfer" disabled={totalPizzas === 0} onClick={() => onPlanDough(totalPizzas)}>
           Teig für {totalPizzas} {totalPizzas === 1 ? "Pizza" : "Pizzen"} berechnen <span aria-hidden="true">→</span>
         </button>
+        {!storageAvailable && <p className="status-message" role="status">Dieser Browser konnte den Pizzaplan lokal nicht speichern.</p>}
       </section>
 
       <aside className="panel shopping-panel" aria-labelledby="shopping-heading">
         <div className="section-title">
           <div><h2 id="shopping-heading">Einkaufsliste</h2><p>Belag für {totalPizzas} {totalPizzas === 1 ? "Pizza" : "Pizzen"}</p></div>
         </div>
-        <button className="primary-button" disabled={exporting} onClick={savePlan} aria-busy={exporting}>
-          {exporting ? "PDF wird erstellt …" : "Plan speichern & PDF laden"} <span aria-hidden="true">↓</span>
+        <button className="primary-button" disabled={exporting} onClick={downloadPlan} aria-busy={exporting}>
+          {exporting ? "PDF wird erstellt …" : "Plan als PDF laden"} <span aria-hidden="true">↓</span>
         </button>
         {exportMessage && <p className="status-message" role="status">{exportMessage}</p>}
         {shoppingList.length > 0 ? (

@@ -2,7 +2,7 @@
 
 Pizzarechner und Teigplaner in einer statischen Web-App. Die Rezeptansicht zeigt die Zutaten pro Pizza. Im Pizzarechner entsteht aus den gewählten Sorten eine Einkaufsliste mit PDF-Export. Die geplante Gesamtmenge lässt sich in den Teigplaner übernehmen.
 
-Der Teigplaner berechnet wie die bisherige Version 1 kg Mehl pro sechs Teiglinge und 30 g Salz pro kg Mehl. Hydration und Hefe sind einstellbar. Der gespeicherte Plan, die abgehakten Zutaten und die Teigeinstellungen liegen im Browser der jeweiligen Domain.
+Der Teigplaner berechnet wie die bisherige Version 1 kg Mehl pro sechs Teiglinge und 30 g Salz pro kg Mehl. Hydration und Hefe sind einstellbar. Die ausgewählten Sorten, Stückzahlen, abgehakten Zutaten und Teigeinstellungen werden automatisch im Browser der jeweiligen Domain gespeichert.
 
 ## Lokal starten
 
