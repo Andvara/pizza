@@ -151,14 +151,24 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
       <aside className="panel shopping-panel" aria-labelledby="shopping-heading">
         <div className="section-title">
           <div><h2 id="shopping-heading">Einkaufsliste</h2><p>Belag für {totalPizzas} {totalPizzas === 1 ? "Pizza" : "Pizzen"}</p></div>
-        </div>
-        <div className="shopping-actions">
-          <button className="primary-button" disabled={exporting} onClick={downloadPlan} aria-busy={exporting}>
-            {exporting ? "PDF wird erstellt …" : "Plan als PDF laden"} <span aria-hidden="true">↓</span>
-          </button>
-          <button className="secondary-button" disabled={shoppingList.length === 0} onClick={copyChecklist}>
-            Checkliste kopieren
-          </button>
+          <div className="shopping-actions">
+            <button type="button" className="primary-button" disabled={exporting} onClick={downloadPlan} aria-busy={exporting}
+              aria-label="Plan als PDF laden" title={exporting ? "PDF wird erstellt …" : "Plan als PDF laden"}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+                strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6v3M14 2v6h6" />
+                <path d="M17 13v8m-3-3 3 3 3-3" />
+              </svg>
+            </button>
+            <button type="button" className="secondary-button" disabled={shoppingList.length === 0} onClick={copyChecklist}
+              aria-label="Checkliste kopieren" title="Checkliste kopieren">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+                strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2" />
+                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+              </svg>
+            </button>
+          </div>
         </div>
         {exportMessage && <p className="status-message" role="status">{exportMessage}</p>}
         <p className="status-message copy-status" role="status">

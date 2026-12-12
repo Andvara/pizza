@@ -267,8 +267,14 @@ input[type="checkbox"] {
 .primary-button:disabled, .secondary-button:disabled { opacity: .63; }
 .primary-button span, .secondary-button span { font-size: 1.15rem; }
 .status-message, .empty-state { margin-top: 12px; }
-.shopping-actions { display: grid; gap: 8px; }
-.shopping-actions button { margin: 0; }
+.shopping-actions { display: flex; flex: none; gap: 8px; }
+.shopping-actions button {
+  width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
 .copy-status:empty { margin-top: 0; }
 .markdown-copy {
   display: block;
