@@ -58,7 +58,7 @@ export function App() {
             <span className="brand-mark" aria-hidden="true">◕</span>
             Pizza planen
           </a>
-          <a className="maker" href="https://make-la.de/">MAKE<span>:</span>LA</a>
+          <a className="maker" href="https://pizza.make-la.de/">MAKE<span>:</span>LA</a>
         </div>
       </header>
       <main className="frame">
