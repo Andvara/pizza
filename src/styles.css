@@ -1,0 +1,335 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #2f231d;
+  background: #faf6ee;
+  font-synthesis: none;
+  color-scheme: light;
+  --surface: #fffdf8;
+  --soft: #f7efe3;
+  --line: #e8ddd0;
+  --muted: #6f5c50;
+  --accent: #a63d22;
+  --accent-dark: #84311d;
+  --display: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; }
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; }
+input { min-width: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.frame {
+  width: min(1120px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 67px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand, .maker, .site-footer a { text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: bold 22px var(--display); }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: #fffaf3;
+  background: var(--accent);
+  font: 24px/1 system-ui;
+}
+.maker { font-weight: 850; font-size: 15px; letter-spacing: .12em; }
+.maker span { color: var(--accent); }
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 278px;
+  margin-top: 24px;
+  padding: clamp(24px, 5vw, 58px);
+  overflow: hidden;
+  border-radius: 22px;
+  isolation: isolate;
+  color: #fff7ec;
+  background: #2b211b;
+}
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 30%;
+  content: "";
+  background:
+    linear-gradient(90deg, #2b211b 0%, rgb(43 33 27 / .15) 52%, transparent 100%),
+    url("/pizza-ofen.webp") 65% 52% / cover no-repeat;
+}
+.hero-copy { max-width: 420px; }
+.hero h1 {
+  font: normal clamp(46px, 7.2vw, 88px)/.93 var(--display);
+  letter-spacing: -.077em;
+}
+.hero h1 em { display: block; color: #ffc696; font-weight: normal; }
+.hero p { max-width: 315px; margin-top: 22px; color: #fff2e2; line-height: 1.53; }
+
+.navigation {
+  display: flex;
+  gap: 8px;
+  margin-block: 22px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.navigation a {
+  display: grid;
+  min-height: 42px;
+  place-items: center;
+  padding: 7px 17px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.navigation a:hover { background: var(--soft); }
+.navigation a[aria-current] { color: white; background: var(--accent); }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 2.45vw, 28px);
+}
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.panel h2 { font: normal 31px/1.1 var(--display); letter-spacing: -.045em; }
+.panel p { color: var(--muted); line-height: 1.5; font-size: .9rem; }
+.section-title p, .recipe-panel p { margin-top: 5px; }
+
+.text-button {
+  align-self: center;
+  min-height: 40px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-dark);
+  font-size: .83rem;
+  font-weight: 700;
+  text-align: right;
+}
+.text-button:hover { text-decoration: underline; }
+
+.allocation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: var(--soft);
+}
+.number-field {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.input-with-unit {
+  display: flex;
+  max-width: 205px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d5c6b8;
+  border-radius: 8px;
+  background: var(--surface);
+  padding-inline: 9px;
+}
+.input-with-unit:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.input-with-unit input {
+  width: 100%;
+  min-height: 41px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+.input-with-unit > span { color: var(--muted); font-weight: 500; }
+.allocation .input-with-unit { max-width: 150px; }
+.allocation-summary {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.allocation-summary span { color: var(--muted); font-size: .82rem; }
+
+.pizza-list, .ingredient-list { list-style: none; margin: 0; padding: 0; }
+.pizza-list { margin-top: 12px; }
+.pizza-row {
+  display: flex;
+  min-height: 61px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.pizza-row.excluded .pizza-choice { color: var(--muted); }
+.pizza-choice { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.pizza-choice strong, .pizza-choice small { display: block; }
+.pizza-choice small, .ingredient-list small { color: var(--muted); line-height: 1.45; }
+input[type="checkbox"] {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.stepper { display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.stepper output { min-width: 25px; text-align: center; font-weight: 750; }
+.stepper button, .hydration-controls button, .presets button {
+  min-width: 38px;
+  min-height: 38px;
+  border: 1px solid #e0d1c3;
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--accent-dark);
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+.stepper button:disabled, .hydration-controls button:disabled { color: #987e6d; background: #f6f0e8; }
+.stepper button:hover:enabled, .hydration-controls button:hover:enabled, .presets button:hover { background: var(--soft); }
+
+.ingredient-list > li, .shopping-list label {
+  display: flex;
+  min-height: 41px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ingredient-list > li { border-bottom: 1px solid var(--line); font-size: .91rem; }
+.ingredient-list strong { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.shopping-list { margin-top: 12px; }
+.shopping-list label { width: 100%; cursor: pointer; }
+.shopping-list label > span { flex: 1; }
+.shopping-list :checked + span { color: var(--muted); text-decoration: line-through; }
+.primary-button, .secondary-button {
+  display: flex;
+  width: 100%;
+  min-height: 47px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 19px;
+  padding: 9px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  font-weight: 750;
+  font-size: .91rem;
+  text-align: left;
+}
+.primary-button { margin-top: 0; background: var(--accent); color: white; }
+.primary-button:hover:enabled { background: var(--accent-dark); }
+.secondary-button { background: #f9eee5; border-color: #e8cdbb; color: var(--accent-dark); }
+.secondary-button:hover:enabled { background: #f6e4d7; }
+.primary-button:disabled, .secondary-button:disabled { opacity: .63; }
+.primary-button span, .secondary-button span { font-size: 1.15rem; }
+.status-message, .empty-state { margin-top: 12px; }
+
+.dough-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dough-fields .input-with-unit { max-width: none; }
+.presets {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 14px;
+}
+.presets button { min-width: 0; font-size: .9rem; }
+.presets button[aria-pressed="true"] { color: white; background: var(--accent); border-color: var(--accent); }
+.hydration { margin-top: 24px; padding: 16px; background: var(--soft); border-radius: 13px; }
+.hydration-heading { display: flex; justify-content: space-between; gap: 12px; font-weight: 750; }
+.hydration-heading strong { color: var(--accent-dark); }
+.hydration-controls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.hydration-controls input { flex: 1; width: 100%; accent-color: var(--accent); cursor: pointer; }
+.dough-result .ingredient-list li { min-height: 53px; }
+.dough-result .ingredient-list small { display: block; }
+.dough-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.dough-total strong { color: var(--accent-dark); white-space: nowrap; }
+.recipe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.recipe-panel .ingredient-list { margin-top: 13px; }
+.recipe-panel .ingredient-list li:last-child { border-bottom: 0; }
+
+.site-footer {
+  margin-block: 30px 24px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+@media (max-width: 790px) {
+  .frame { width: calc(100% - 36px); }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 475px) {
+  .frame { width: calc(100% - 24px); }
+  .header-inner { min-height: 58px; }
+  .hero { min-height: 235px; margin-top: 14px; border-radius: 15px; align-items: end; }
+  .hero::before {
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgb(43 33 27 / .9), rgb(43 33 27 / .48) 65%, rgb(43 33 27 / .2)),
+      url("/pizza-ofen.webp") 69% 52% / cover no-repeat;
+  }
+  .hero p { font-size: .91rem; max-width: 245px; margin-top: 14px; }
+  .navigation { width: 100%; gap: 3px; margin-block: 14px; }
+  .navigation a { flex: 1; font-size: .81rem; padding-inline: 5px; }
+  .section-title { flex-wrap: wrap; gap: 4px; }
+  .section-title .text-button { min-height: 34px; }
+  .panel h2 { font-size: 29px; }
+  .recipe-grid { grid-template-columns: minmax(0, 1fr); }
+  .presets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .allocation { padding-inline: 11px; }
+  .allocation-summary { font-size: .88rem; }
+}

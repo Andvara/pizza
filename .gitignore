@@ -1,0 +1,5 @@
+.DS_Store
+/node_modules/
+/dist/
+/RezepteRechner/
+/andrey-pizza-web/
