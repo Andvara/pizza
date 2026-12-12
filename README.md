@@ -12,7 +12,15 @@ npm test
 npm run dev
 ```
 
-Der Produktionsbuild entsteht mit `npm run build` in `dist/`. Der Workflow veröffentlicht den Build aus `main` auf GitHub Pages. Für die eigene Domain wird `pizza.make-la.de` in den Pages-Einstellungen hinterlegt. Der DNS-CNAME von `pizza.make-la.de` zeigt auf `andvara.github.io`.
+Der Produktionsbuild entsteht mit `npm run build` in `dist/`.
+
+## Deployment auf IONOS
+
+[pizza.make-la.de](https://pizza.make-la.de/) ist mit dem IONOS-Webspace-Ordner `/pizza` verbunden. Bei einem Push auf `main` baut und testet GitHub Actions die App. Anschließend überträgt der Workflow die statischen Dateien per signiertem HTTPS-Aufruf an IONOS.
+
+`deployment/ionos-deploy.php` wird als `deploy.php` installiert, `deployment/ionos.htaccess` als `.htaccess`. Der gemeinsame Schlüssel liegt im GitHub-Environment `ionos` als `IONOS_DEPLOY_SECRET` und auf IONOS unter `private/deploy-secret`. Der Endpunkt aktiviert nur vollständig geschriebene Releases und schaltet `public` atomar um. Alte Releases stehen im IONOS-Webspace für eine Rückkehr bereit. Der Workflow vergleicht den Build mit der ausgelieferten HTTPS-Seite und dem Live-Commit in [release.json](https://pizza.make-la.de/release.json).
+
+Ein erneutes Deployment lässt sich mit **Run workflow** unter **Actions → IONOS deployment** anstoßen. Änderungen an `deploy.php` oder `.htaccess` werden separat per SSH auf IONOS installiert.
 
 ## Titelbild
 

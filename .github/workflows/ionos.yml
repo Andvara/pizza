@@ -1,4 +1,4 @@
-name: GitHub Pages
+name: IONOS deployment
 
 on:
   push:
@@ -7,19 +7,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: pizza-ionos
   cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: ionos
+      url: https://pizza.make-la.de/
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -29,8 +27,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - run: node deployment/publish-ionos.mjs
+        env:
+          IONOS_DEPLOY_SECRET: ${{ secrets.IONOS_DEPLOY_SECRET }}
