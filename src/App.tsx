@@ -76,6 +76,13 @@ export function App() {
           {views.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={view.id === id ? "page" : undefined}>{label}</a>
           ))}
+          <a className="external-link" href="https://andrey-pizza.web.app/" target="_blank" rel="noopener noreferrer"
+            aria-label="PizzAndrey in einem neuen Tab öffnen" title="PizzAndrey (neuer Tab)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8" />
+            </svg>
+          </a>
         </nav>
 
         <PizzaPlanner hidden={view.id !== "pizzarechner"} onPlanDough={planDough} />

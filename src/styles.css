@@ -110,6 +110,12 @@ button:disabled { cursor: default; }
 }
 .navigation a:hover { background: var(--soft); }
 .navigation a[aria-current] { color: white; background: var(--accent); }
+.navigation .external-link {
+  flex: 0 0 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent-dark);
+}
 
 .workspace {
   display: grid;
@@ -361,4 +367,8 @@ input[type="checkbox"] {
   .presets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .allocation { padding-inline: 11px; }
   .allocation-summary { font-size: .88rem; }
+}
+@media (max-width: 340px) {
+  .navigation { gap: 2px; padding: 4px; }
+  .navigation a { font-size: .75rem; padding-inline: 0; }
 }
