@@ -275,7 +275,14 @@ input[type="checkbox"] {
   margin: 0;
   padding: 0;
 }
-.copy-status:empty { margin-top: 0; }
+.copy-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .markdown-copy {
   display: block;
   width: 100%;

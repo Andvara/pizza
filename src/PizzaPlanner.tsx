@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { distributeEvenly, formatAmount, initialCounts, initialEnabled, initialMaximum, recipes, type Ingredient } from "./recipes";
 import { readLocal, saveLocal } from "./storage";
 
@@ -42,6 +42,7 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
   const [exporting, setExporting] = useState(false);
   const [exportMessage, setExportMessage] = useState("");
   const [copyStatus, setCopyStatus] = useState<"copied" | "manual" | null>(null);
+  const copyTimer = useRef<number | undefined>(undefined);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const { maximum, counts, enabled } = plan;
   const totalPizzas = getTotal(counts);
@@ -51,6 +52,8 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
   useEffect(() => {
     setStorageAvailable(saveLocal(planKey, plan));
   }, [plan]);
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   function setMaximum(value: string) {
     const next = Math.max(0, Math.min(999, Number.parseInt(value, 10) || 0));
@@ -88,10 +91,14 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
   async function copyChecklist() {
     try {
       await navigator.clipboard.writeText(shoppingMarkdown());
-      setCopyStatus("copied");
     } catch {
+      window.clearTimeout(copyTimer.current);
       setCopyStatus("manual");
+      return;
     }
+    window.clearTimeout(copyTimer.current);
+    setCopyStatus("copied");
+    copyTimer.current = window.setTimeout(() => setCopyStatus(null), 1500);
   }
 
   async function downloadPlan() {
@@ -164,20 +171,31 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
               aria-label="Checkliste kopieren" title="Checkliste kopieren">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
                 strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="8" y="8" width="12" height="12" rx="2" />
-                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                {copyStatus === "copied" ? (
+                  <>
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="m8 12 3 3 5-6" />
+                  </>
+                ) : (
+                  <>
+                    <rect x="8" y="8" width="12" height="12" rx="2" />
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                  </>
+                )}
               </svg>
             </button>
           </div>
         </div>
         {exportMessage && <p className="status-message" role="status">{exportMessage}</p>}
-        <p className="status-message copy-status" role="status">
-          {shoppingList.length > 0 && (copyStatus === "copied" ? "Als Markdown kopiert."
-            : copyStatus === "manual" ? "Kopiere den Markdown-Text aus dem Feld." : "")}
-        </p>
+        <span className="copy-announcement" role="status">
+          {copyStatus === "copied" ? "Checkliste kopiert." : ""}
+        </span>
         {shoppingList.length > 0 && copyStatus === "manual" && (
-          <textarea className="markdown-copy" aria-label="Einkaufsliste als Markdown" readOnly rows={5}
-            value={shoppingMarkdown()} onFocus={(event) => event.currentTarget.select()} />
+          <>
+            <p className="status-message" role="status">Kopiere den Markdown-Text aus dem Feld.</p>
+            <textarea className="markdown-copy" aria-label="Einkaufsliste als Markdown" readOnly rows={5}
+              value={shoppingMarkdown()} onFocus={(event) => event.currentTarget.select()} />
+          </>
         )}
         {shoppingList.length > 0 ? (
           <ul className="ingredient-list shopping-list">
