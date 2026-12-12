@@ -267,6 +267,20 @@ input[type="checkbox"] {
 .primary-button:disabled, .secondary-button:disabled { opacity: .63; }
 .primary-button span, .secondary-button span { font-size: 1.15rem; }
 .status-message, .empty-state { margin-top: 12px; }
+.shopping-actions { display: grid; gap: 8px; }
+.shopping-actions button { margin: 0; }
+.copy-status:empty { margin-top: 0; }
+.markdown-copy {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: .82rem/1.5 ui-monospace, monospace;
+}
 
 .dough-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .dough-fields .input-with-unit { max-width: none; }

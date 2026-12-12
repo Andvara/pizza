@@ -41,6 +41,7 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
   const [checked, setChecked] = useState(() => readLocal<Record<string, boolean>>(checksKey, {}));
   const [exporting, setExporting] = useState(false);
   const [exportMessage, setExportMessage] = useState("");
+  const [copyStatus, setCopyStatus] = useState<"copied" | "manual" | null>(null);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const { maximum, counts, enabled } = plan;
   const totalPizzas = getTotal(counts);
@@ -75,6 +76,22 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
     const next = { ...checked, [key]: !checked[key] };
     setChecked(next);
     saveLocal(checksKey, next);
+  }
+
+  function shoppingMarkdown() {
+    return shoppingList.map(({ name, amount, unit }) => {
+      const mark = checked[`${name}:${unit}`] ? "x" : " ";
+      return `- [${mark}] ${name} – ${formatAmount(amount, unit)}`;
+    }).join("\n");
+  }
+
+  async function copyChecklist() {
+    try {
+      await navigator.clipboard.writeText(shoppingMarkdown());
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("manual");
+    }
   }
 
   async function downloadPlan() {
@@ -135,10 +152,23 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
         <div className="section-title">
           <div><h2 id="shopping-heading">Einkaufsliste</h2><p>Belag für {totalPizzas} {totalPizzas === 1 ? "Pizza" : "Pizzen"}</p></div>
         </div>
-        <button className="primary-button" disabled={exporting} onClick={downloadPlan} aria-busy={exporting}>
-          {exporting ? "PDF wird erstellt …" : "Plan als PDF laden"} <span aria-hidden="true">↓</span>
-        </button>
+        <div className="shopping-actions">
+          <button className="primary-button" disabled={exporting} onClick={downloadPlan} aria-busy={exporting}>
+            {exporting ? "PDF wird erstellt …" : "Plan als PDF laden"} <span aria-hidden="true">↓</span>
+          </button>
+          <button className="secondary-button" disabled={shoppingList.length === 0} onClick={copyChecklist}>
+            Checkliste kopieren
+          </button>
+        </div>
         {exportMessage && <p className="status-message" role="status">{exportMessage}</p>}
+        <p className="status-message copy-status" role="status">
+          {shoppingList.length > 0 && (copyStatus === "copied" ? "Als Markdown kopiert."
+            : copyStatus === "manual" ? "Kopiere den Markdown-Text aus dem Feld." : "")}
+        </p>
+        {shoppingList.length > 0 && copyStatus === "manual" && (
+          <textarea className="markdown-copy" aria-label="Einkaufsliste als Markdown" readOnly rows={5}
+            value={shoppingMarkdown()} onFocus={(event) => event.currentTarget.select()} />
+        )}
         {shoppingList.length > 0 ? (
           <ul className="ingredient-list shopping-list">
             {shoppingList.map((item) => {
@@ -155,7 +185,6 @@ export function PizzaPlanner({ hidden, onPlanDough }: { hidden: boolean; onPlanD
             })}
           </ul>
         ) : <p className="empty-state">Verteile Pizzamengen, um Zutaten zu berechnen.</p>}
-
       </aside>
     </div>
   );
