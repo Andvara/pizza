@@ -19,7 +19,10 @@ function currentView() {
 
 export function App() {
   const [view, setView] = useState(currentView);
-  const [dough, setDough] = useState(() => readLocal<DoughSettings>(doughKey, doughDefaults));
+  const [dough, setDough] = useState<DoughSettings>(() => ({
+    ...doughDefaults,
+    ...readLocal<Partial<DoughSettings>>(doughKey, {}),
+  }));
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const focusAfterTransfer = useRef(false);

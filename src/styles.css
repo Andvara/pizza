@@ -297,6 +297,8 @@ input[type="checkbox"] {
 
 .dough-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .dough-fields .input-with-unit { max-width: none; }
+.dough-weight-hint { margin-top: 8px; }
+.dough-yeast { margin-top: 18px; }
 .presets {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
